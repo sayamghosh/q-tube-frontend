@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
 
 type Message = { role: "user" | "assistant"; text: string };
 
@@ -62,14 +63,14 @@ export function ChatBox({ videoUrl }: { videoUrl: string }) {
       {messages.length === 1 && (
         <div className="flex flex-wrap gap-2 pb-3">
           {SUGGESTIONS.map((suggestion) => (
-            <button
+            <Button
               key={suggestion}
-              type="button"
+              variant="outline"
+              size="sm"
               onClick={() => send(suggestion)}
-              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-[#2f7cf6] hover:text-[#2f7cf6]"
             >
               {suggestion}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -83,11 +84,7 @@ export function ChatBox({ videoUrl }: { videoUrl: string }) {
           aria-label="Ask a question about the video"
           className="min-w-0 flex-1 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm text-[#0b1220] outline-none placeholder:text-slate-400 focus:border-[#2f7cf6] focus:ring-2 focus:ring-[#2f7cf6]/20"
         />
-        <button
-          type="submit"
-          aria-label="Send question"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2f7cf6] text-white transition-colors hover:bg-[#1f68e8]"
-        >
+        <Button type="submit" size="icon-round" aria-label="Send question">
           <svg
             width="16"
             height="16"
@@ -102,7 +99,7 @@ export function ChatBox({ videoUrl }: { videoUrl: string }) {
             <path d="M12 19V5" />
             <path d="m5 12 7-7 7 7" />
           </svg>
-        </button>
+        </Button>
       </form>
       <p className="sr-only">Analyzing: {videoUrl}</p>
     </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { label: "Product", href: "#product" },
@@ -34,8 +35,8 @@ export function HeroNav() {
       className="hero-enter absolute inset-x-0 top-0 z-20"
       style={
         {
-          "--d": "0ms",
-          "--dur": "400ms",
+          "--d": "120ms",
+          "--dur": "500ms",
           "--rise": "0px",
         } as React.CSSProperties
       }
@@ -51,8 +52,8 @@ export function HeroNav() {
             className="flex items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1652eb]"
           >
             <LogoMark />
-            <span className="text-[15px] font-bold tracking-[0.04em] text-[#0b1220]">
-              Q-TUBE
+            <span className="text-[0.9375rem] font-bold uppercase tracking-[0.05em] text-[#0b1220]">
+              Q-Tube
             </span>
           </Link>
 
@@ -61,7 +62,7 @@ export function HeroNav() {
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-[13px] font-medium text-[#0b1220]/75 transition-colors hover:text-[#0b1220] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1652eb]"
+                  className="whitespace-nowrap text-[0.8125rem] font-medium text-[#0b1220]/75 transition-colors hover:text-[#0b1220] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1652eb]"
                 >
                   {item.label}
                 </a>
@@ -72,27 +73,22 @@ export function HeroNav() {
 
         {/* Right: Ghost white pill + Primary blue pill */}
         <div className="hidden items-center gap-2.5 sm:flex">
-          <Link
-            href="/chat"
-            className="rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-[#0b1220] shadow-[0_2px_10px_rgba(11,18,32,0.06)] transition-all hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1652eb]"
-          >
-            Watch demo
-          </Link>
-          <Link
-            href="/chat"
-            className="rounded-full bg-[#1652eb] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(22,82,235,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#1144c9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1652eb]"
-          >
-            Start for free
-          </Link>
+          <Button href="/chat" variant="secondary">
+            Open chat
+          </Button>
+          <Button href="/chat" variant="default">
+            Analyze a video
+          </Button>
         </div>
 
         {/* Mobile menu button */}
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="icon"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-[#0b1220] shadow-sm backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1652eb] lg:hidden"
+          className="lg:hidden"
         >
           {mobileOpen ? (
             <svg
@@ -124,7 +120,7 @@ export function HeroNav() {
               <path d="M4 17h16" />
             </svg>
           )}
-        </button>
+        </Button>
       </nav>
 
       {/* Mobile drawer */}
@@ -144,20 +140,22 @@ export function HeroNav() {
             ))}
           </ul>
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3 sm:hidden">
-            <Link
+            <Button
               href="/chat"
+              variant="outline"
+              size="lg"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-center text-sm font-medium text-[#0b1220]"
             >
-              Watch demo
-            </Link>
-            <Link
+              Open chat
+            </Button>
+            <Button
               href="/chat"
+              variant="default"
+              size="lg"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full bg-[#1652eb] px-4 py-2 text-center text-sm font-semibold text-white"
             >
-              Start for free
-            </Link>
+              Analyze a video
+            </Button>
           </div>
         </div>
       )}
