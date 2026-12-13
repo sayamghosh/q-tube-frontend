@@ -1,54 +1,8 @@
 import { HeroNav } from "@/components/hero-nav";
 import { HeroForm } from "@/components/hero-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
+import { StepMarquee } from "@/components/step-marquee";
 import { ChatFab } from "@/components/chat-fab";
-
-const VIDEO_FORMATS = [
-  "University Lectures",
-  "Technical Talks",
-  "Podcasts",
-  "Code Walkthroughs",
-  "Product Demos",
-  "Research Briefings",
-  "Course Modules",
-  "Documentaries",
-];
-
-function FormatMark({ index }: { index: number }) {
-  const variant = index % 4;
-  if (variant === 0) {
-    return (
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="2.4" />
-        <circle cx="10" cy="10" r="2.5" />
-      </svg>
-    );
-  }
-  if (variant === 1) {
-    return (
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <rect x="3" y="3" width="6" height="6" rx="1.5" />
-        <rect x="11" y="3" width="6" height="6" rx="1.5" opacity="0.5" />
-        <rect x="3" y="11" width="6" height="6" rx="1.5" opacity="0.5" />
-        <rect x="11" y="11" width="6" height="6" rx="1.5" />
-      </svg>
-    );
-  }
-  if (variant === 2) {
-    return (
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path d="M10 2.5 17.5 16H2.5L10 2.5z" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <rect x="3" y="4" width="14" height="3" rx="1.5" />
-      <rect x="3" y="9" width="10" height="3" rx="1.5" />
-      <rect x="3" y="14" width="12" height="3" rx="1.5" />
-    </svg>
-  );
-}
 
 export default function Home() {
   return (
@@ -100,45 +54,17 @@ export default function Home() {
         </main>
       </section>
 
-      {/* Supported formats marquee at the fold (no invented logos or figures) */}
+      {/* Supported formats stepped marquee at the fold */}
       <section
         aria-label="Supported YouTube video formats"
-        className="relative z-10 bg-white py-9 sm:py-11"
+        className="relative z-10 bg-white py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <p className="text-center text-sm leading-normal text-slate-500">
-            Built for long-form YouTube{" "}
-            <span className="text-trim mx-0.5 inline-block whitespace-nowrap rounded-full border border-slate-200 bg-[#f4f7fb] px-2.5 py-1 text-xs font-medium text-[#0b1220]">
-              RAG Q&amp;A
-            </span>{" "}
-            across lectures, podcasts, and technical talks
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:gap-10 sm:px-8 lg:gap-14">
+          <p className="shrink-0 text-[0.8125rem] leading-[1.45] text-slate-600 sm:max-w-[230px]">
+            Trusted by universities and institutes to solve student doubts
           </p>
-        </div>
 
-        <div
-          className="relative mt-7 overflow-hidden"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-          }}
-        >
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="marquee-half" aria-hidden={copy === 1}>
-                {VIDEO_FORMATS.map((name, idx) => (
-                  <span
-                    key={`${copy}-${name}`}
-                    className="inline-flex items-center gap-2 whitespace-nowrap text-lg font-semibold tracking-[-0.01em] text-slate-400 transition-colors hover:text-slate-600"
-                  >
-                    <FormatMark index={idx} />
-                    {name}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
+          <StepMarquee />
         </div>
       </section>
 
