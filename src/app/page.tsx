@@ -2,6 +2,7 @@ import { HeroNav } from "@/components/hero-nav";
 import { HeroForm } from "@/components/hero-form";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { StepMarquee } from "@/components/step-marquee";
+import { ProductDemo } from "@/components/product-demo";
 import { ChatFab } from "@/components/chat-fab";
 
 export default function Home() {
@@ -67,6 +68,8 @@ export default function Home() {
           <StepMarquee />
         </div>
       </section>
+
+      <ProductDemo />
 
       <ChatFab />
     </div>
