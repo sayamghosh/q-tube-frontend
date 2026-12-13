@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: #ffffff;
+  color: #0b1220;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Hero entrance (choreographed, non-blocking) ---------- */
+
+.hero-enter {
+  animation: hero-enter var(--dur, 520ms) cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 10px));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation-name: hero-fade;
+    animation-delay: 0ms;
+    animation-duration: 240ms;
+  }
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------- Fluid blue aurora gradient backdrop (reference-matched) ---------- */
+
+.hero-fluid-bg {
+  background-color: #0a4bd0;
+  background-image:
+    /* Crisp white upper-left & top-center wash for nav + headline */
+    radial-gradient(92% 62% at 22% 10%, #ffffff 0%, #f8fbff 38%, rgba(248, 251, 255, 0) 74%),
+    /* Soft icy-blue top-right feather */
+    radial-gradient(75% 58% at 86% 6%, #edf5ff 0%, rgba(237, 245, 255, 0.6) 40%, rgba(237, 245, 255, 0) 72%),
+    /* Diagonal luminous white-cyan beam sweeping down-left */
+    linear-gradient(126deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 246, 255, 0.72) 24%, rgba(185, 224, 255, 0.25) 42%, rgba(255, 255, 255, 0) 58%),
+    /* Vivid azure mid-sweep behind the segmented toggle & URL pill */
+    radial-gradient(78% 64% at 48% 66%, rgba(29, 138, 248, 0.94) 0%, rgba(29, 138, 248, 0) 72%),
+    /* Deep cobalt/royal blue pool bottom-right & lower edge */
+    radial-gradient(84% 72% at 90% 84%, #0741bd 0%, rgba(7, 65, 189, 0.72) 45%, rgba(7, 65, 189, 0) 78%),
+    radial-gradient(72% 58% at 14% 96%, #0d5be0 0%, rgba(13, 91, 224, 0) 72%),
+    /* Base diagonal white-to-deep-blue gradient */
+    linear-gradient(152deg, #ffffff 0%, #eaf3ff 30%, #68bbff 56%, #1676ec 78%, #0742bf 100%);
+}
+
+@keyframes fluid-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -3vh, 0) rotate(8deg) scale(1.1);
+  }
+}
+
+@keyframes fluid-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5vw, 4vh, 0) rotate(-7deg) scale(0.95);
+  }
+}
+
+@keyframes fluid-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3vw, 3vh, 0) scale(1.08);
+  }
+}
+
+.fluid-blob-a {
+  animation: fluid-drift-a 20s ease-in-out infinite;
+}
+
+.fluid-blob-b {
+  animation: fluid-drift-b 26s ease-in-out infinite;
+}
+
+.fluid-blob-c {
+  animation: fluid-drift-c 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-blob-a,
+  .fluid-blob-b,
+  .fluid-blob-c {
+    animation: none;
+  }
+}
+
+/* ---------- Subtle organic film grain ---------- */
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- Logo marquee ---------- */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-half {
+  display: flex;
+  align-items: center;
+  gap: 3.75rem;
+  padding-right: 3.75rem;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
